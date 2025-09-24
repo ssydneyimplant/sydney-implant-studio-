@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sydney Implant Studio — Dental Implants & All-on-4® (Bondi Junction)</title>
+<meta name="description" content="Sydney Implant Studio specialises in dental implants & All-on-4® in Bondi Junction, Sydney. See services, consultation flow, hours & map." />
+<link rel="canonical" href="{{PAGE_URL}}" />
+
+<!-- Social -->
+<meta property="og:title" content="Sydney Implant Studio — Implants & All-on-4®" />
+<meta property="og:description" content="Book your implant consultation with Dr Theo Spyrakis. View hours, services & directions." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://sydneyimplantstudio.com.au/wp-content/uploads/2019/09/logo.png" />
+
+<style>
+/* ===================== Split Aurora Theme ===================== */
+:root{
+  --brand:#B11E3A;      /* maroon */
+  --brand-deep:#7A1426; /* deep maroon */
+  --ink:#1a1b1e;
+  --muted:#616574;
+  --paper:#ffffff;
+  --wash:#faf7f8;
+  --line:#ececf2;
+  --glass:rgba(255,255,255,.72);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-behavior:smooth}
+body{
+  font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu;
+  color:var(--ink); background:linear-gradient(180deg,#ffffff, #fff8fa 40%, #fff);
+}
+
+/* --- Split shell --- */
+.shell{display:grid; grid-template-columns:360px 1fr; min-height:100svh}
+@media (max-width:1100px){ .shell{grid-template-columns:1fr} }
+
+/* --- Left rail (sticky) --- */
+.rail{
+  position:relative; overflow:hidden;
+  background:
+    radial-gradient(900px 500px at 120% -20%, #ffe2ea 0%, transparent 60%),
+    radial-gradient(700px 440px at -10% 110%, #ffeaf1 0%, transparent 60%),
+    var(--wash);
+  border-right:1px solid var(--line);
+}
+.rail-inner{
+  position:sticky; top:0; padding:24px 20px; min-height:100svh;
+  display:grid; gap:16px; align-content:start;
+}
+.brand{display:flex; gap:12px; align-items:center}
+.brand img{height:34px}
+.brand b{font-size:18px; letter-spacing:.3px}
+.badge{display:inline-block; background:#fff; border:1px solid var(--line); padding:6px 10px; border-radius:999px; font-weight:800; color:var(--brand-deep)}
+.kv{display:grid; gap:10px; background:var(--glass); border:1px solid var(--line); border-radius:14px; padding:14px; backdrop-filter:saturate(140%) blur(10px)}
+.kv b{color:var(--brand-deep)}
+.nav{display:grid; gap:6px}
+.nav a{display:block; padding:10px 12px; border-radius:10px; text-decoration:none; color:var(--ink); border:1px solid transparent}
+.nav a:hover{border-color:var(--line); background:#fff}
+.cta{display:inline-flex; align-items:center; gap:10px; padding:10px 14px; border-radius:12px; font-weight:800; text-decoration:none}
+.cta.primary{background:linear-gradient(90deg,var(--brand-deep),var(--brand)); color:#fff; box-shadow:0 10px 24px rgba(177,30,58,.24)}
+.cta.ghost{border:1.5px solid var(--brand); color:var(--brand); background:#fff}
+
+/* --- Right content --- */
+main{position:relative}
+.container{max-width:1120px; margin:0 auto; padding:28px 24px}
+
+/* Aurora svg in background */
+.bg-aurora{
+  position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.55; mix-blend-mode:multiply;
+}
+
+/* Section base */
+section{margin:18px 0}
+.hgroup h2{margin:0; font-size:clamp(22px,3.2vw,32px)}
+.hgroup p{margin:6px 0 0; color:var(--muted)}
+.card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; box-shadow:0 12px 32px rgba(20,12,16,.06)}
+.grid{display:grid; gap:18px}
+.g2{grid-template-columns:1fr 1fr}
+@media (max-width:900px){ .g2{grid-template-columns:1fr} }
+
+/* Hero headline */
+.hero{
+  border-radius:18px; overflow:hidden; position:relative; padding:28px;
+  background:linear-gradient(100deg,var(--brand-deep),var(--brand));
+  color:#fff;
+}
+.hero .chips{display:flex; gap:8px; flex-wrap:wrap; margin:6px 0 12px}
+.hero .chip{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.28); padding:6px 10px; border-radius:999px}
+.hero .actions{display:flex; gap:10px; flex-wrap:wrap}
+
+/* Services tiles (neo) */
+.tile{display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:flex-start}
+.icon{width:44px; height:44px; border-radius:12px; background:#fff0f4; display:grid; place-items:center; font-size:22px}
+.tile h3{margin:0 0 6px; color:var(--brand)}
+
+/* Consultation list */
+ul.check{margin:0; padding-left:18px}
+ul.check li{margin:10px 0}
+
+/* Hours pills */
+.pills{display:flex; gap:8px; flex-wrap:wrap}
+.pill{background:#111; color:#fff; border-radius:10px; padding:8px 10px}
+.pill.alt{background:#f2f3f6; color:#111; border:1px solid var(--line)}
+
+/* Map */
+.map{position:relative; padding-top:56.25%; border:1px solid var(--line); border-radius:16px; overflow:hidden}
+.map iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+
+/* Lists */
+ul.links{margin:0; padding-left:18px}
+ul.links li{margin:6px 0}
+.citations{columns:2; column-gap:22px; list-style:disc; padding-left:18px; margin:0}
+@media (max-width:800px){ .citations{columns:1} }
+
+/* Tiny dark toggle (optional) */
+.toggle{position:fixed; right:16px; bottom:16px; z-index:50}
+.toggle button{background:#fff; border:1px solid var(--line); border-radius:999px; padding:10px 14px; font-weight:800; cursor:pointer}
+.dark{
+  --paper:#0d0f14; --wash:#0f1218; --line:#242836; --ink:#e9ecf3; --muted:#a5adbb; --glass:rgba(20,24,34,.5);
+  color:var(--ink); background:linear-gradient(180deg,#0f131b,#0f131b 40%,#10131a);
+}
+.dark .card,.dark .kv,.dark .nav a:hover{background:#121622; border-color:#242836}
+.dark .hero{background:linear-gradient(100deg,#5d0f20,#B11E3A)}
+.dark .icon{background:#2a1720; color:#ffd6df}
+.dark .pill{background:#fff; color:#111}
+.dark .pill.alt{background:#151a25; color:#e9ecf3; border-color:#242836}
+.dark .cta.ghost{border-color:#ffd6de; color:#ffd6de; background:transparent}
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <!-- ============ LEFT RAIL ============ -->
+  <aside class="rail">
+    <div class="rail-inner">
+      <div class="brand">
+        <img src="https://sydneyimplantstudio.com.au/wp-content/uploads/2019/09/logo-fav-1.png" alt="Sydney Implant Studio">
+        <b>Sydney Implant Studio</b>
+      </div>
+      <span class="badge">Dental Implants • All-on-4®</span>
+
+      <div class="kv">
+        <div><b>Address</b><br>Suite 409/3 Waverley St, Bondi Junction NSW 2022, Australia</div>
+        <div style="height:1px;background:linear-gradient(90deg,transparent,#e7dbe0,transparent)"></div>
+        <div><b>Phone</b><br><a href="tel:+61291863885">+61 2 9186 3885</a></div>
+        <div style="height:1px;background:linear-gradient(90deg,transparent,#e7dbe0,transparent)"></div>
+        <div><b>Hours</b><br>Mon 9–5 • Tue 9–5 • Wed 8–5:30 • Thu 9–5 • Fri 9–5</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px">
+          <a class="cta primary" href="https://sydneyimplantstudio.com.au/contact/">Contact us</a>
+          <a class="cta ghost" href="https://sydneyimplantstudio.com.au/">Visit website</a>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="On this page">
+        <a href="#hero">Overview</a>
+        <a href="#services">Treatments</a>
+        <a href="#consult">Consultation</a>
+        <a href="#hours">Opening Hours</a>
+        <a href="#map">Map & Directions</a>
+        <a href="#socials">Social Profiles</a>
+        <a href="#citations">Citations</a>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- ============ RIGHT CONTENT ============ -->
+  <main>
+
+    <!-- Aurora SVG (bg) -->
+    <svg class="bg-aurora" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ffd6df"/>
+          <stop offset="1" stop-color="#ffffff"/>
+        </linearGradient>
+      </defs>
+      <g opacity=".55">
+        <path d="M0,150 C220,80 360,230 600,180 C860,120 1040,240 1200,180 L1200,0 L0,0Z" fill="url(#g1)"/>
+        <path d="M0,800 L0,640 C210,700 420,600 620,660 C880,740 1000,660 1200,700 L1200,800Z" fill="#ffeaf1"/>
+      </g>
+    </svg>
+
+    <section id="hero" class="container">
+      <div class="hero card" style="color:#fff; border:none">
+        <h1 style="margin:8px 0 6px; font-size:clamp(26px,4.4vw,46px); line-height:1.12">
+          Precision implant care for confident, lasting smiles
+        </h1>
+        <p style="margin:0 0 12px; opacity:.96">
+          Specialist-led care in Bondi Junction using 3D planning, guided surgery and streamlined lab workflows.
+        </p>
+        <div class="chips">
+          <span class="chip">Single & Multiple Implants</span>
+          <span class="chip">All-on-4® Full-Arch</span>
+          <span class="chip">Same-Day Options</span>
+        </div>
+        <div class="actions">
+          <a class="cta primary" href="https://sydneyimplantstudio.com.au/contact/">Book consultation</a>
+          <a class="cta ghost" href="https://sydneyimplantstudio.com.au/">Visit website</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="container">
+      <div class="hgroup">
+        <h2>Treatments</h2>
+        <p>Clear options, fewer visits, and outcomes you can plan around.</p>
+      </div>
+      <div class="grid g2">
+        <article class="card tile">
+          <div class="icon">🦷</div>
+          <div>
+            <h3>Dental Implants</h3>
+            <p>Replace single or multiple missing teeth with implant-supported crowns and bridges.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap">
+              <a class="cta ghost" href="https://sydneyimplantstudio.com.au/dental-implants/">Learn more</a>
+              <a class="cta primary" href="https://sydneyimplantstudio.com.au/contact/">Contact us</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card tile">
+          <div class="icon">🧩</div>
+          <div>
+            <h3>All-on-4® Full-Arch</h3>
+            <p>Fixed full-arch teeth on as few as four implants — often with immediate function protocols.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap">
+              <a class="cta ghost" href="https://sydneyimplantstudio.com.au/all-on-4/">Learn more</a>
+              <a class="cta primary" href="https://sydneyimplantstudio.com.au/contact/">Contact us</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="consult" class="container">
+      <div class="hgroup">
+        <h2>What Happens During The Implant Consultation?</h2>
+        <p>We schedule a focused 30-minute session with <b>Dr Theo Spyrakis</b> so you leave with a clear plan.</p>
+      </div>
+      <div class="card">
+        <ul class="check">
+          <li><b>Goals first.</b> You outline what you’d like to change and what matters most; your health and expectations shape the options.</li>
+          <li><b>Clinical review.</b> Teeth, gums, bite and jawbone assessed — with a low-dose X-ray/3D scan when indicated — to confirm suitability.</li>
+          <li><b>Risk check.</b> Medical history and medications reviewed to tailor the approach and minimise risks.</li>
+          <li><b>Roadmap & estimate.</b> A staged plan with timelines, materials and transparent fees, plus alternatives where appropriate.</li>
+          <li><b>Q&A.</b> Procedure steps, comfort options, maintenance and next actions covered so you can decide with confidence.</li>
+        </ul>
+        <div style="margin-top:12px">
+          <a class="cta primary" href="https://sydneyimplantstudio.com.au/contact/">Contact us</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="hours" class="container">
+      <div class="hgroup"><h2>Opening Hours</h2></div>
+      <div class="card">
+        <div class="pills">
+          <span class="pill">Mon 09:00–17:00</span>
+          <span class="pill">Tue 09:00–17:00</span>
+          <span class="pill">Wed 08:00–17:30</span>
+          <span class="pill">Thu 09:00–17:00</span>
+          <span class="pill">Fri 09:00–17:00</span>
+          <span class="pill alt">Sat Closed</span>
+          <span class="pill alt">Sun Closed</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="map" class="container">
+      <div class="hgroup"><h2>Map & Directions</h2></div>
+      <div class="map card">
+        <!-- WORKING My Maps embed (your URL) -->
+        <iframe
+          src="https://www.google.com/maps/d/embed?mid=1hRbR1TnnHbJ7-PKbmyzmbEaFkwCfw4A"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Sydney Implant Studio — Map">
+        </iframe>
+      </div>
+    </section>
+
+    <section id="socials" class="container">
+      <div class="hgroup"><h2>Social Profiles</h2></div>
+      <div class="card">
+        <ul class="links">
+          <li><a href="https://www.facebook.com/sydneyimplantstudio">Facebook</a></li>
+          <li><a href="https://www.instagram.com/sydneyimplantstudio/?hl=en">Instagram</a></li>
+          <li><a href="https://share.google/6F39p4bEPorBl3zmf">Google share</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="citations" class="container">
+      <div class="hgroup"><h2>Our Listings (Citations)</h2></div>
+      <div class="card">
+        <ul class="citations">
+          <li><a href="https://www.brownbook.net/business/54076927/sydney-implant-studiofalse/">BrownBook</a></li>
+          <li><a href="https://au.enrollbusiness.com/BusinessProfile/7414960/Sydney-Implant-Studio-Bondi-Junction-NSW-2022/Home">EnrollBusiness</a></li>
+          <li><a href="https://www.cybo.com/AU-biz/sydney-implant-studio_10">Cybo</a></li>
+          <li><a href="https://www.smea.org.au/australia/bondi-junction/dentists/sydney-implant-studio">SMEA</a></li>
+          <li><a href="https://www.freelistingaustralia.com/listings/sydney-implant-studio">FreeListingAustralia</a></li>
+          <li><a href="https://www.provenexpert.com/sydney-implant-studio2/">ProvenExpert</a></li>
+          <li><a href="https://www.businesslistings.net.au/Dental_implants_periodontist/Bondi_Junction/Sydney_Implant_Studio/1163072.aspx">BusinessListings</a></li>
+          <li><a href="https://www.bunity.com/sydney-implant-studio">Bunity</a></li>
+          <li><a href="https://about.me/sydneyimplantstudio1">about.me</a></li>
+          <li><a href="https://www.mediics.co/australia/bondi-junction/dentists/sydney-implant-studio">Mediics</a></li>
+          <li><a href="https://www.alternativehealthdirectory.online/australia/bondi-junction/sydney-implant-studioAnd">Alternative Health Directory</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container" style="margin-bottom:28px">
+      <div class="card" style="display:grid; gap:6px; text-align:center">
+        <strong>Sydney Implant Studio</strong>
+        <span>Suite 409/3 Waverley St, Bondi Junction NSW 2022, Australia</span>
+        <a href="tel:+61291863885" class="cta ghost" style="justify-self:center">+61 2 9186 3885</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Tiny dark mode toggle -->
+<div class="toggle"><button id="modeBtn" aria-pressed="false">🌗 Toggle Theme</button></div>
+<script>
+  const btn = document.getElementById('modeBtn');
+  btn.addEventListener('click', () => {
+    document.documentElement.classList.toggle('dark');
+    const on = document.documentElement.classList.contains('dark');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+</script>
+
+<!-- JSON-LD Schema -->
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Dentist",
+  "name":"Sydney Implant Studio",
+  "url":"https://sydneyimplantstudio.com.au/",
+  "telephone":"+61 2 9186 3885",
+  "address":{
+    "@type":"PostalAddress",
+    "streetAddress":"Suite 409/3 Waverley St",
+    "addressLocality":"Bondi Junction",
+    "addressRegion":"NSW",
+    "postalCode":"2022",
+    "addressCountry":"AU"
+  },
+  "openingHoursSpecification":[
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"https://schema.org/Monday","opens":"09:00","closes":"17:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"https://schema.org/Tuesday","opens":"09:00","closes":"17:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"https://schema.org/Wednesday","opens":"08:00","closes":"17:30"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"https://schema.org/Thursday","opens":"09:00","closes":"17:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"https://schema.org/Friday","opens":"09:00","closes":"17:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"https://schema.org/Saturday","opens":"00:00","closes":"00:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"https://schema.org/Sunday","opens":"00:00","closes":"00:00"}
+  ],
+  "sameAs":[
+    "https://www.facebook.com/sydneyimplantstudio",
+    "https://www.instagram.com/sydneyimplantstudio/?hl=en",
+    "https://share.google/6F39p4bEPorBl3zmf",
+    "https://www.brownbook.net/business/54076927/sydney-implant-studiofalse/",
+    "https://au.enrollbusiness.com/BusinessProfile/7414960/Sydney-Implant-Studio-Bondi-Junction-NSW-2022/Home",
+    "https://www.cybo.com/AU-biz/sydney-implant-studio_10",
+    "https://www.smea.org.au/australia/bondi-junction/dentists/sydney-implant-studio",
+    "https://www.freelistingaustralia.com/listings/sydney-implant-studio",
+    "https://www.provenexpert.com/sydney-implant-studio2/",
+    "https://www.businesslistings.net.au/Dental_implants_periodontist/Bondi_Junction/Sydney_Implant_Studio/1163072.aspx",
+    "https://www.bunity.com/sydney-implant-studio",
+    "https://about.me/sydneyimplantstudio1",
+    "https://www.mediics.co/australia/bondi-junction/dentists/sydney-implant-studio",
+    "https://www.alternativehealthdirectory.online/australia/bondi-junction/sydney-implant-studioAnd"
+  ],
+  "areaServed":"Sydney"
+}
+</script>
+</body>
+</html>
